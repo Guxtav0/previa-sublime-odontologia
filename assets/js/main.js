@@ -235,4 +235,52 @@
       trigger.setAttribute('aria-expanded', String(open));
     });
   });
+
+  // 7. Ambient motion reel control + reduced-motion & viewport optimization
+  const reelVideo = document.getElementById('sublime-reel');
+  const reelToggle = document.getElementById('reel-toggle');
+  const reelToggleText = document.getElementById('reel-toggle-text');
+  if (reelVideo && reelToggle && reelToggleText) {
+    let userPaused = false;
+    const syncReelUI = () => {
+      const paused = reelVideo.paused;
+      reelToggle.setAttribute('aria-pressed', String(paused));
+      reelToggle.setAttribute('aria-label', paused ? 'Reproduzir vídeo de ambiente' : 'Pausar vídeo de ambiente');
+      reelToggleText.textContent = paused ? 'Reproduzir' : 'Pausar';
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      userPaused = true;
+      reelVideo.pause();
+      syncReelUI();
+    }
+
+    reelToggle.addEventListener('click', () => {
+      if (reelVideo.paused) {
+        userPaused = false;
+        reelVideo.play().catch(() => {});
+      } else {
+        userPaused = true;
+        reelVideo.pause();
+      }
+      syncReelUI();
+    });
+
+    reelVideo.addEventListener('play', syncReelUI);
+    reelVideo.addEventListener('pause', syncReelUI);
+
+    if ('IntersectionObserver' in window) {
+      const reelObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (userPaused) return;
+          if (entry.isIntersecting) {
+            reelVideo.play().catch(() => {});
+          } else {
+            reelVideo.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      reelObserver.observe(reelVideo);
+    }
+  }
 })();
