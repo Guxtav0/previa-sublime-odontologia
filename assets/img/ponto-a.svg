@@ -1,0 +1,11 @@
+<svg width="1600" height="500" viewBox="0 0 1600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&amp;family=Plus+Jakarta+Sans:wght@800&amp;display=swap');
+    </style>
+  </defs>
+  <path d="M467 142 H515 L611 358 H561 L491 200.5 L421 358 H371 L467 142 Z" fill="#FFFFFF"/>
+  <circle cx="491" cy="312" r="28" fill="#F95738"/>
+  <text x="683" y="252" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="148" fill="#FFFFFF" letter-spacing="-4">Ponto A</text>
+  <text x="687" y="346" font-family="'Inter', 'Segoe UI', sans-serif" font-weight="600" font-size="36" fill="#94A3B8" letter-spacing="10.8">SOLUÇÕES DIGITAIS</text>
+</svg>
