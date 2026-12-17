@@ -2,265 +2,354 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Sublime Odontologia | Prévia Demonstrativa</title>
-  <meta name="description" content="Consultório odontológico voltado à reabilitação oral, devolvendo função mastigatória, estabilidade e harmonia ao sorriso.">
+  <title>Sublime Odontologia | Reabilitação Oral de Alta Precisão</title>
+  <meta name="description" content="Consultório odontológico voltado à reabilitação oral, devolvendo função mastigatória, estabilidade e harmonia natural ao sorriso.">
+  <meta name="theme-color" content="#110e09">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="preview-bar">
-    <strong>Prévia Demonstrativa</strong> · Imagens ilustrativas temporárias · Modelo base: DENTRAL (Dentist Website)
-  </div>
+
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="brand" href="#inicio">
-        <img class="brand-logo" src="./assets/img/sublime-odontologia.jpg" alt="Logo Sublime Odontologia" width="44" height="44">
-        <span class="brand-text">
-          <span class="brand-name">Sublime Odontologia</span>
-          <span class="brand-sub">Consultório de Reabilitação Oral</span>
-        </span>
+        <img class="brand-logo" src="./assets/img/sublime-odontologia.jpg" alt="Logo Sublime Odontologia" width="38" height="38">
+        <span class="brand-name">Sublime Odontologia</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#tratamentos">Tratamentos</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#resultados">Resultados</a>
-        <a href="#duvidas">Dúvidas</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#precisao">Consultório</a>
         <a href="#contato">Contato</a>
       </nav>
       <div class="header-actions">
-        
-        <a class="btn btn-primary header-cta-desktop" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
-        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+        <a class="btn btn-gold btn-sm header-cta-desktop" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">
+          Agendar avaliação
+          <svg class="btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </div>
-    <div id="mobile-menu" class="mobile-menu" hidden>
-      <a href="#tratamentos">Tratamentos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#resultados">Resultados</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a href="#contato">Contato</a>
-      <a class="btn btn-primary" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar no WhatsApp</a>
-    </div>
-  </header>  <main id="inicio">
-    <section class="hero-dentral">
-      <div class="container hero-dentral-grid">
-        <div data-hero-anim>
-          <span class="eyebrow">Consultório de Reabilitação Oral</span>
-          <h1>Reabilitação oral com precisão, conforto e elegância.</h1>
-          <p class="lead">Consultório odontológico voltado à reabilitação oral, devolvendo função mastigatória, estabilidade e harmonia ao sorriso.</p>
-          <div class="hero-dentral-cta">
-            <a class="btn btn-light" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
-            <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);" href="#tratamentos">Explorar tratamentos</a>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <a href="#tratamentos">Tratamentos</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#precisao">Consultório</a>
+    <a href="#contato">Contato</a>
+    <a class="btn btn-gold" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+  </div>
+
+  <main id="inicio">
+    <!-- 1. HERO FULL-SCREEN + 3D OBJECT #1 (Sculpted Porcelain Tooth) -->
+    <section class="screen screen--dark" aria-labelledby="hero-h">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-hero-anim>
+          <span class="eyebrow">Reabilitação Oral · Hora Marcada</span>
+          <h1 id="hero-h" class="hero-title">
+            O sorriso que <span class="serif-italic">devolve</span> presença.
+          </h1>
+          <p class="hero-lead">
+            Planejamento clínico individualizado para restaurar conforto mastigatório, estabilidade e harmonia natural sem pressa e sem exageros.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">
+              Agendar avaliação
+              <svg class="btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost-light" href="#tratamentos">Explorar tratamentos</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>Endereço</strong>R. Bernardino de Campos, 230 · Sala 712</div>
+            <div><strong>WhatsApp oficial</strong>(19) 99980-8427</div>
           </div>
         </div>
-        <div class="hero-dentral-panel" data-hero-anim>
-          <img src="./assets/img/dentista-retrato.jpg" alt="Imagem ilustrativa de Sublime Odontologia" width="520" height="325">
-          <h3>Agendamento rápido</h3>
-          <div class="dentral-quick-list">
-            <span>• R. Bernardino de Campos, 230 · Sala 712 · Centro · Atendimento com hora marcada.</span>
-            <span>• WhatsApp: (19) 99980-8427</span>
-            <span>• Todo plano depende de avaliação presencial</span>
+
+        <div class="stage-3d" id="stage-tooth" data-hero-anim aria-label="Escultura 3D interativa de dente em porcelana">
+          <div class="stage-hint"><span class="stage-hint__dot" aria-hidden="true"></span>Arraste para girar o modelo 3D</div>
+          <canvas id="canvas-tooth"></canvas>
+          <div class="material-bar" role="group" aria-label="Acabamento do modelo 3D">
+            <button class="mat-btn is-active" type="button" data-tooth-mat="porcelain">Porcelana</button>
+            <button class="mat-btn" type="button" data-tooth-mat="crystal">Cristal</button>
+            <button class="mat-btn" type="button" data-tooth-mat="gold">Ouro Escultural</button>
           </div>
-          <a class="btn btn-primary" style="width:100%;" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Confirmar horário no WhatsApp</a>
         </div>
       </div>
     </section>
-    <div class="dentral-strip"><div class="container dentral-strip-grid"><div class="dentral-strip-item"><strong>Foco em função e conforto</strong><span>Planejamento pensado para devolver bem-estar ao mastigar e sorrir.</span></div><div class="dentral-strip-item"><strong>Diagnóstico estruturado</strong><span>Cada etapa explicada com calma e clareza após avaliação presencial.</span></div><div class="dentral-strip-item"><strong>Acompanhamento contínuo</strong><span>Retornos programados para preservar saúde e longevidade clínica.</span></div></div></div>
-    <section id="tratamentos">
-      <div class="container" data-filter-group>
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">Especialidades</span>
-          <h2>Tratamentos planejados para o seu caso</h2>
-          <p class="lead">Filtre por área de cuidado ou fale direto com a clínica para agendar sua avaliação presencial.</p>
+
+    <!-- 2. TRATAMENTOS INTERATIVOS + 3D OBJECT #2 (Dental Arch & Aligner) -->
+    <section class="screen screen--ivory" id="tratamentos" aria-labelledby="trat-h">
+      <div class="wrap spec-grid">
+        <div data-reveal>
+          <span class="eyebrow eyebrow--dark">Especialidades Interativas</span>
+          <h2 id="trat-h" class="section-title">Cada etapa pensada <span class="serif-italic--dark">no detalhe.</span></h2>
+          <p class="section-sub">Selecione uma frente clínica para ver a simulação 3D do arco odontológico reagir em tempo real. Todo plano depende de exame presencial.</p>
+
+          <div class="spec-list" role="tablist" aria-label="Tratamentos Sublime Odontologia">
+            <button class="spec-item is-active" type="button" role="tab" aria-selected="true" data-arch-mode="reabilitacao">
+              <span class="spec-num">01</span>
+              <span>
+                <span class="spec-name">Reabilitação Oral Completa</span>
+                <span class="spec-desc">Restauração integrada de função mastigatória, altura e equilíbrio estético.</span>
+              </span>
+              <span class="spec-tag">Função</span>
+            </button>
+            <button class="spec-item" type="button" role="tab" aria-selected="false" data-arch-mode="diagnostico">
+              <span class="spec-num">02</span>
+              <span>
+                <span class="spec-name">Diagnóstico Estruturado</span>
+                <span class="spec-desc">Mapeamento presencial minucioso para definir prioridades sem achismos.</span>
+              </span>
+              <span class="spec-tag">Análise</span>
+            </button>
+            <button class="spec-item" type="button" role="tab" aria-selected="false" data-arch-mode="estetica">
+              <span class="spec-num">03</span>
+              <span>
+                <span class="spec-name">Restauração e Estética</span>
+                <span class="spec-desc">Acabamento natural de forma, cor e contorno respeitando sua expressão.</span>
+              </span>
+              <span class="spec-tag">Estética</span>
+            </button>
+            <button class="spec-item" type="button" role="tab" aria-selected="false" data-arch-mode="manutencao">
+              <span class="spec-num">04</span>
+              <span>
+                <span class="spec-name">Manutenção Preventiva</span>
+                <span class="spec-desc">Retornos programados para preservar saúde gengival e longevidade clínica.</span>
+              </span>
+              <span class="spec-tag">Proteção</span>
+            </button>
+          </div>
         </div>
-        <div class="filter-bar" data-reveal><button class="filter-btn is-active" type="button" data-filter="todos">Todos os tratamentos</button><button class="filter-btn" type="button" data-filter="diagnóstico">Diagnóstico</button><button class="filter-btn" type="button" data-filter="estética">Estética</button><button class="filter-btn" type="button" data-filter="prevenção">Prevenção</button><button class="filter-btn" type="button" data-filter="reabilitação">Reabilitação</button></div>
-        <div class="bento-grid" data-reveal>          <article class="bento-card" data-category="reabilitação">
-            <img src="./assets/img/atendimento-consulta.jpg" alt="Imagem ilustrativa de Reabilitação Oral Completa" loading="lazy" width="380" height="320">
-            <div class="bento-body">
-              <div><span class="tag-ilustrativa">Reabilitação</span><h3 style="margin-top:0.55rem;">Reabilitação Oral Completa</h3><p>Planejamento integrado para restabelecer conforto mastigatório, saúde e equilíbrio estético do sorriso.</p></div>
-              <a class="btn btn-outline" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20sobre%20Reabilita%C3%A7%C3%A3o%20Oral%20Completa%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
-            </div>
-          </article>
-          <article class="bento-card" data-category="diagnóstico">
-            <img src="./assets/img/resultado-sorriso.jpg" alt="Imagem ilustrativa de Avaliação Diagnóstica" loading="lazy" width="380" height="320">
-            <div class="bento-body">
-              <div><span class="tag-ilustrativa">Diagnóstico</span><h3 style="margin-top:0.55rem;">Avaliação Diagnóstica</h3><p>Consulta presencial para analisar cada necessidade e estruturar as etapas mais indicadas.</p></div>
-              <a class="btn btn-outline" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20sobre%20Avalia%C3%A7%C3%A3o%20Diagn%C3%B3stica%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
-            </div>
-          </article>
-          <article class="bento-card" data-category="estética">
-            <img src="./assets/img/consultorio-ambiente.jpg" alt="Imagem ilustrativa de Restauração e Estética" loading="lazy" width="380" height="320">
-            <div class="bento-body">
-              <div><span class="tag-ilustrativa">Estética</span><h3 style="margin-top:0.55rem;">Restauração e Estética</h3><p>Procedimentos restauradores e estéticos executados com atenção aos detalhes clínicos.</p></div>
-              <a class="btn btn-outline" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20sobre%20Restaura%C3%A7%C3%A3o%20e%20Est%C3%A9tica%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
-            </div>
-          </article>
-          <article class="bento-card" data-category="prevenção">
-            <img src="./assets/img/dentista-retrato.jpg" alt="Imagem ilustrativa de Manutenção Preventiva" loading="lazy" width="380" height="320">
-            <div class="bento-body">
-              <div><span class="tag-ilustrativa">Prevenção</span><h3 style="margin-top:0.55rem;">Manutenção Preventiva</h3><p>Retornos programados para preservar os resultados e manter a saúde bucal em dia.</p></div>
-              <a class="btn btn-outline" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20sobre%20Manuten%C3%A7%C3%A3o%20Preventiva%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
-            </div>
-          </article>
-</div>
+
+        <div class="stage-3d stage-3d--light" id="stage-arch" data-reveal aria-label="Arco dental 3D interativo">
+          <div class="stage-hint"><span class="stage-hint__dot" aria-hidden="true"></span>Arco &amp; Alinhador 3D reativo</div>
+          <canvas id="canvas-arch"></canvas>
+          <div class="stage-caption">
+            <span id="arch-label">Modo 01 · Reabilitação Integrada</span>
+            <a class="btn btn-gold btn-sm" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="sobre" style="background: var(--surface);">
-      <div class="container about-dentral" data-reveal>
-        <div>
-          <span class="eyebrow">Sobre a clínica</span>
-          <h2>Planejamento criterioso em reabilitação oral.</h2>
-          <p class="lead">A Sublime Odontologia atua com foco em reabilitação oral, oferecendo atendimento calmo, diagnóstico claro e acompanhamento dedicado em todas as etapas do cuidado.</p>
-          <div style="margin-top:1.5rem;"><a class="btn btn-primary" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar consulta</a></div>
+
+    <!-- 3. GALERIA INTERATIVA COM ARRASTE, PARALLAX E LIGHTBOX -->
+    <section class="screen screen--dark" id="galeria" aria-labelledby="gal-h">
+      <div class="parallax-word" data-parallax-x aria-hidden="true">SUBLIME</div>
+      <div class="wrap">
+        <div class="gallery-top" data-reveal>
+          <div>
+            <span class="eyebrow">Galeria Interativa</span>
+            <h2 id="gal-h" class="section-title">Ambiente e <span class="serif-italic">naturalidade.</span></h2>
+            <p class="section-sub">Arraste para o lado ou clique em qualquer fotografia para ampliar. Espaço reservado para casos reais autorizados conforme normas do CFO.</p>
+          </div>
+          <div class="gallery-controls">
+            <span class="gallery-count" id="gallery-count">01 / 05</span>
+            <button class="circle-btn" type="button" id="gal-prev" aria-label="Foto anterior">←</button>
+            <button class="circle-btn" type="button" id="gal-next" aria-label="Próxima foto">→</button>
+          </div>
         </div>
-        <div>
-          <img src="./assets/img/consultorio-ambiente.jpg" alt="Imagem ilustrativa do consultório Sublime Odontologia" loading="lazy" width="540" height="405">
-          <div class="photo-caption"><span>Espaço do consultório</span><span class="tag-ilustrativa">Foto ilustrativa</span></div>
+
+        <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="Carrossel interativo de fotografias">
+          <article class="gallery-card" data-lightbox-index="0">
+            <div class="gallery-media">
+              <img src="./assets/img/resultado-sorriso.jpg" alt="Imagem ilustrativa de harmonia natural no sorriso" loading="lazy" width="600" height="450">
+              <span class="gallery-badge">Espaço ilustrativo · CFO</span>
+              <button class="gallery-zoom" type="button" aria-label="Ampliar fotografia">+</button>
+            </div>
+            <div class="gallery-info">
+              <h3>Harmonia sem artificialidade</h3>
+              <p>Espaço reservado para casos autorizados com foco em proporção e naturalidade.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-lightbox-index="1">
+            <div class="gallery-media">
+              <img src="./assets/img/atendimento-consulta.jpg" alt="Imagem ilustrativa de consulta odontológica detalhada" loading="lazy" width="600" height="450">
+              <span class="gallery-badge">Espaço ilustrativo</span>
+              <button class="gallery-zoom" type="button" aria-label="Ampliar fotografia">+</button>
+            </div>
+            <div class="gallery-info">
+              <h3>Avaliação sem pressa</h3>
+              <p>Consulta dedicada a ouvir queixas, examinar detalhes e explicar cada passo.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-lightbox-index="2">
+            <div class="gallery-media">
+              <img src="./assets/img/consultorio-ambiente.jpg" alt="Imagem ilustrativa do ambiente do consultório" loading="lazy" width="600" height="450">
+              <span class="gallery-badge">Espaço ilustrativo</span>
+              <button class="gallery-zoom" type="button" aria-label="Ampliar fotografia">+</button>
+            </div>
+            <div class="gallery-info">
+              <h3>Conforto clínico</h3>
+              <p>Ambiente pensado para tranquilidade e atendimento individualizado com hora marcada.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-lightbox-index="3">
+            <div class="gallery-media">
+              <img src="./assets/img/dentista-retrato.jpg" alt="Imagem ilustrativa de cuidado odontológico especializado" loading="lazy" width="600" height="450">
+              <span class="gallery-badge">Espaço ilustrativo</span>
+              <button class="gallery-zoom" type="button" aria-label="Ampliar fotografia">+</button>
+            </div>
+            <div class="gallery-info">
+              <h3>Acompanhamento próximo</h3>
+              <p>Condução direta da equipe desde o diagnóstico inicial até a finalização.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-lightbox-index="4">
+            <div class="gallery-media">
+              <img src="./assets/img/galeria-extra.jpg" alt="Imagem ilustrativa de manutenção preventiva e revisões" loading="lazy" width="600" height="450">
+              <span class="gallery-badge">Espaço ilustrativo</span>
+              <button class="gallery-zoom" type="button" aria-label="Ampliar fotografia">+</button>
+            </div>
+            <div class="gallery-info">
+              <h3>Longevidade do tratamento</h3>
+              <p>Revisões programadas para conservar saúde, estabilidade e conforto.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-progress" aria-hidden="true">
+          <div class="gallery-progress__bar" id="gallery-bar"></div>
         </div>
       </div>
+    </section>
+
+    <!-- 4. PRECISÃO CLÍNICA + PARALLAX PHOTO + 3D OBJECT #3 (Dental Mirror Instrument) -->
+    <section class="screen screen--surface" id="precisao" aria-labelledby="prec-h">
+      <div class="wrap craft-grid">
+        <div class="craft-visuals" data-reveal>
+          <figure class="parallax-frame">
+            <img src="./assets/img/consultorio-ambiente.jpg" alt="Imagem ilustrativa do espaço de atendimento Sublime Odontologia" data-parallax-y loading="lazy" width="900" height="600">
+          </figure>
+          <div class="stage-3d stage-3d--instrument" id="stage-mirror" aria-label="Espelho clínico odontológico 3D interativo">
+            <div class="stage-hint"><span class="stage-hint__dot" aria-hidden="true"></span>Instrumento 3D · Reage ao scroll e cursor</div>
+            <canvas id="canvas-mirror"></canvas>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <span class="eyebrow eyebrow--dark">Método Sublime</span>
+          <h2 id="prec-h" class="section-title">Precisão clínica, <span class="serif-italic--dark">calma real.</span></h2>
+          <p class="section-sub">Reabilitar um sorriso exige mais do que técnica: exige tempo para ouvir, clareza no diagnóstico e execução minuciosa.</p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <strong>Função primeiro</strong>
+              <span>Mastigação confortável e estabilidade duradoura.</span>
+            </div>
+            <div class="pillar">
+              <strong>Plano transparente</strong>
+              <span>Etapas explicadas antes de qualquer procedimento.</span>
+            </div>
+            <div class="pillar">
+              <strong>Hora marcada</strong>
+              <span>Atendimento reservado sem correria de sala cheia.</span>
+            </div>
+          </div>
+
+          <div class="faq-mini" aria-label="Perguntas frequentes">
+            <div class="faq-item is-open">
+              <button class="faq-trigger" type="button" aria-expanded="true">
+                <span>Quando procurar uma avaliação de reabilitação oral?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div><p>Sempre que houver desconforto ao mastigar, desgastes dentários ou o desejo de reorganizar função e estética de forma integrada.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>O plano é definido na primeira consulta?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div><p>Sim. Após o exame clínico presencial, estruturamos as etapas indicadas conforme a real necessidade do seu caso.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Como verificar horários disponíveis?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel"><div><p>Envie uma mensagem direta pelo WhatsApp oficial (19) 99980-8427 para confirmar o melhor horário.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FECHAMENTO FULL-SCREEN + FOOTER -->
+    <section class="screen screen--dark closing-screen" id="contato" aria-labelledby="close-h">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="wrap closing-hero" data-reveal>
+        <span class="eyebrow">Agendamento Direto</span>
+        <h2 id="close-h" class="closing-title">
+          Seu próximo sorriso começa <span class="serif-italic">em uma conversa.</span>
+        </h2>
+        <div class="closing-actions">
+          <a class="btn btn-gold btn-xl" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">
+            Agendar pelo WhatsApp
+            <svg class="btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost-light btn-xl" href="https://www.google.com/maps/search/?api=1&query=Sublime+Odontologia+Campinas+Bernardino" target="_blank" rel="noopener noreferrer">
+            Ver rota no Google Maps
+          </a>
+        </div>
+        <div class="closing-meta">
+          <div><strong>Consultório</strong>R. Bernardino de Campos, 230 · Sala 712 · Centro</div>
+          <div><strong>WhatsApp</strong>(19) 99980-8427</div>
+          <div><strong>Atendimento</strong>Com hora marcada</div>
+        </div>
+      </div>
+
+      <footer class="wrap footer-bar">
+        <span>© 2026 Sublime Odontologia · Prévia demonstrativa com fotografias ilustrativas sujeitas a substituição por imagens oficiais autorizadas.</span>
+        <div class="footer-links">
+          <a href="./politica-de-privacidade.html">Política de Privacidade</a>
+          <span class="ponto-a-credit">
+            <span>Desenvolvido por</span>
+            <img src="./assets/img/ponto-a.svg" alt="Ponto A Soluções Digitais" height="18">
+          </span>
+        </div>
+      </footer>
     </section>
   </main>
-  <section id="resultados">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <span class="eyebrow">Galeria de Resultados e Casos Clínicos</span>
-        <h2>Resultados pensados para parecerem naturais</h2>
-        <p class="lead">Espaço reservado para apresentar fotografias reais e resultados autorizados pelos pacientes conforme as normas do CFO.</p>
-      </div>
-      <div class="results-grid" data-reveal>
-        <article class="result-card">
-          <div class="result-media"><img src="./assets/img/resultado-sorriso.jpg" alt="Imagem ilustrativa de espaço reservado para caso clínico autorizado" loading="lazy" width="600" height="450"></div>
-          <div class="result-body">
-            <span class="tag-ilustrativa">Espaço ilustrativo</span>
-            <h3>Harmonia e naturalidade</h3>
-            <p>Espaço reservado para resultado clínico autorizado com foco em equilíbrio estético.</p>
-          </div>
-        </article>
-        <article class="result-card">
-          <div class="result-media"><img src="./assets/img/atendimento-consulta.jpg" alt="Imagem ilustrativa de espaço reservado para acompanhamento clínico" loading="lazy" width="600" height="450"></div>
-          <div class="result-body">
-            <span class="tag-ilustrativa">Espaço ilustrativo</span>
-            <h3>Planejamento individual</h3>
-            <p>Espaço reservado para apresentar etapas de cuidado e reabilitação conduzidas com acompanhamento próximo.</p>
-          </div>
-        </article>
-        <article class="result-card">
-          <div class="result-media"><img src="./assets/img/galeria-extra.jpg" alt="Imagem ilustrativa de espaço reservado para mais casos clínicos autorizados" loading="lazy" width="600" height="450"></div>
-          <div class="result-body">
-            <span class="tag-ilustrativa">Espaço ilustrativo</span>
-            <h3>Acompanhamento completo</h3>
-            <p>Na versão final, esta vitrine exibe fotografias reais do consultório e resultados autorizados pelos pacientes.</p>
-          </div>
-        </article>
-      </div>
-      <div class="results-cta" data-reveal>
-        <a class="btn btn-primary" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar minha avaliação no WhatsApp</a>
-      </div>
-    </div>
-  </section>
 
-  <section id="duvidas" style="background: var(--surface);">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <span class="eyebrow">Dúvidas Frequentes</span>
-        <h2>Informações antes da sua consulta</h2>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualização ampliada da fotografia">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <span id="lb-counter">01 / 05</span>
+        <button class="circle-btn" type="button" id="lb-close" aria-label="Fechar visualização">✕</button>
       </div>
-      <div class="faq-list" data-reveal>
-        <div class="faq-item" data-faq>
-          <button class="faq-trigger" type="button" aria-expanded="false">
-            <span>Quando procurar uma avaliação de reabilitação oral?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-panel"><div class="faq-panel-inner">Sempre que houver desconforto mastigatório, desgastes ou desejo de reorganizar função e estética de forma integrada.</div></div>
+      <img class="lightbox-img" id="lb-img" src="./assets/img/resultado-sorriso.jpg" alt="Visualização ampliada">
+      <div class="lightbox-foot">
+        <div class="lightbox-caption">
+          <strong id="lb-title"></strong>
+          <span id="lb-desc"></span>
         </div>
-        <div class="faq-item" data-faq>
-          <button class="faq-trigger" type="button" aria-expanded="false">
-            <span>Os tratamentos são definidos na primeira consulta?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-panel"><div class="faq-panel-inner">Sim, após exame presencial é estruturado um plano de etapas claro, respeitando a necessidade de cada paciente.</div></div>
-        </div>
-        <div class="faq-item" data-faq>
-          <button class="faq-trigger" type="button" aria-expanded="false">
-            <span>Como confirmar horários de atendimento?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-panel"><div class="faq-panel-inner">Basta enviar uma mensagem pelo botão do WhatsApp oficial para verificar a disponibilidade com hora marcada.</div></div>
+        <div class="gallery-controls">
+          <button class="circle-btn" type="button" id="lb-prev" aria-label="Anterior">←</button>
+          <button class="circle-btn" type="button" id="lb-next" aria-label="Próxima">→</button>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="contato">
-    <div class="container">
-      <div class="section-head center" data-reveal>
-        <span class="eyebrow">Atendimento e Canais Oficiais</span>
-        <h2>Fale diretamente com o consultório</h2>
-        <p class="lead">Escolha a forma mais prática para agendar sua avaliação com hora marcada.</p>
-      </div>
-      <div class="contact-grid" data-reveal>
-        <article class="contact-card">
-          <div>
-            <h3>WhatsApp Oficial</h3>
-            <p>(19) 99980-8427 · Confirme horários disponíveis diretamente por mensagem.</p>
-          </div>
-          <a class="btn btn-primary" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
-        </article>
-        <article class="contact-card">
-          <div>
-            <h3>Como chegar</h3>
-            <p>R. Bernardino de Campos, 230 · Sala 712 · Centro · Atendimento com hora marcada.</p>
-          </div>
-          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Sublime+Odontologia+Campinas+Bernardino" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
-        </article>
-        <article class="contact-card">
-          <div>
-            <h3>Atendimento com Hora Marcada</h3>
-            <p>Consultas organizadas com calma para ouvir suas necessidades e apresentar seu plano clínico.</p>
-          </div>
-          <a class="btn btn-outline" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Consultar horários</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img src="./assets/img/sublime-odontologia.jpg" alt="Logo Sublime Odontologia" width="44" height="44" loading="lazy">
-          <div>
-            <strong>Sublime Odontologia</strong>
-            <span>Atendimento odontológico com hora marcada</span>
-          </div>
-        </div>
-        <div class="footer-links">
-          <a href="#tratamentos">Tratamentos</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#resultados">Resultados</a>
-          <a href="#contato">Contato</a>
-          <a href="./politica-de-privacidade.html">Política de Privacidade</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Sublime Odontologia. Prévia demonstrativa — imagens ilustrativas sujeitas a substituição por fotos oficiais autorizadas.</span>
-        <span class="ponto-a-credit">
-          <span>Desenvolvido por</span>
-          <img src="./assets/img/ponto-a.svg" alt="Ponto A Soluções Digitais" height="20">
-        </span>
-      </div>
-    </div>
-  </footer>
-
-  <a class="wa-float" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer" aria-label="Agendar avaliação pelo WhatsApp">
-    <span>WhatsApp</span>
+  <a class="wa-fab" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer" aria-label="Agendar avaliação pelo WhatsApp">
+    WhatsApp
   </a>
+
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="./assets/js/main.js" defer></script>
+  <script type="module" src="./assets/js/scene3d.js"></script>
 </body>
 </html>

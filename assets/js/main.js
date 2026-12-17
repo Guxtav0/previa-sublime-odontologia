@@ -1,189 +1,221 @@
+/* Sublime Odontologia — Interações, Parallax, Galeria Arrastável e Lightbox */
 (() => {
-  // 1. Mobile Menu
-  const toggle = document.querySelector('.menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  if (toggle && menu) {
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      menu.hidden = expanded;
-    });
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        menu.hidden = true;
-      });
-    });
-  }
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 2. DentalPro Light/Dark Mode Toggle
-  const themeBtn = document.querySelector('[data-theme-toggle]');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const isDark = document.body.classList.toggle('theme-dark');
-      themeBtn.setAttribute('aria-pressed', String(isDark));
-      themeBtn.textContent = isDark ? '☀ Modo Claro' : '☾ Modo Escuro';
-    });
-  }
-
-  // 3. DentalPro Accordion + Live Image Preview (explicit scrollHeight)
-  const dpItems = Array.from(document.querySelectorAll('[data-dp-acc]'));
-  const dpPreview = document.getElementById('dp-preview-img');
-  const closeDp = (item) => {
-    const p = item.querySelector('.dp-acc-panel');
-    const b = item.querySelector('.dp-acc-trigger');
-    if (!p || !item.classList.contains('is-active')) return;
-    p.style.height = `${p.scrollHeight}px`;
-    void p.offsetHeight;
-    item.classList.remove('is-active');
-    if (b) b.setAttribute('aria-expanded', 'false');
-    p.style.height = '0px';
-  };
-  const openDp = (item) => {
-    const p = item.querySelector('.dp-acc-panel');
-    const b = item.querySelector('.dp-acc-trigger');
-    if (!p) return;
-    item.classList.add('is-active');
-    if (b) b.setAttribute('aria-expanded', 'true');
-    p.style.height = `${p.scrollHeight}px`;
-    const imgSrc = item.getAttribute('data-img');
-    if (dpPreview && imgSrc) dpPreview.src = imgSrc;
-  };
-  dpItems.forEach((item) => {
-    const b = item.querySelector('.dp-acc-trigger');
-    const p = item.querySelector('.dp-acc-panel');
-    if (!b || !p) return;
-    p.style.height = item.classList.contains('is-active') ? 'auto' : '0px';
-    p.addEventListener('transitionend', (e) => {
-      if (e.propertyName === 'height' && item.classList.contains('is-active')) p.style.height = 'auto';
-    });
-    b.addEventListener('click', () => {
-      const active = item.classList.contains('is-active');
-      dpItems.forEach((o) => { if (o !== item) closeDp(o); });
-      if (active) closeDp(item); else openDp(item);
-    });
-  });
-
-  // 4. Filterable Grids (DENTRAL & Happy Dental)
-  document.querySelectorAll('[data-filter-group]').forEach((group) => {
-    const btns = Array.from(group.querySelectorAll('[data-filter]'));
-    const cards = Array.from(group.querySelectorAll('[data-category]'));
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-filter');
-        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        cards.forEach((c) => {
-          const match = cat === 'todos' || c.getAttribute('data-category') === cat;
-          c.classList.toggle('is-hidden', !match);
-        });
-      });
-    });
-  });
-
-  // 5. Tabs (Dently, Free Dental Care, Patient Portal)
-  document.querySelectorAll('[data-tabs]').forEach((shell) => {
-    const tabs = Array.from(shell.querySelectorAll('[data-tab-target]'));
-    const panels = Array.from(shell.querySelectorAll('[role="tabpanel"]'));
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const id = tab.getAttribute('data-tab-target');
-        tabs.forEach((t) => {
-          const on = t === tab;
-          t.classList.toggle('is-active', on);
-          t.setAttribute('aria-selected', String(on));
-        });
-        panels.forEach((p) => {
-          p.hidden = p.id !== id;
-        });
-      });
-    });
-  });
-
-  // 6. Stepper / Carousel (Dental Landing Page)
-  const carousel = document.querySelector('[data-carousel]');
-  if (carousel) {
-    const slides = Array.from(carousel.querySelectorAll('[data-slide]'));
-    const dots = Array.from(carousel.querySelectorAll('[data-slide-to]'));
-    const prev = carousel.querySelector('[data-prev]');
-    const next = carousel.querySelector('[data-next]');
-    let idx = 0;
-    const show = (n) => {
-      idx = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => { s.hidden = i !== idx; });
-      dots.forEach((d, i) => {
-        d.classList.toggle('is-active', i === idx);
-        d.setAttribute('aria-current', i === idx ? 'true' : 'false');
-      });
+  // 1. Mobile Drawer
+  const menuToggle = document.querySelector('.menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  if (menuToggle && drawer) {
+    const closeDrawer = () => {
+      drawer.hidden = true;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
     };
-    if (prev) prev.addEventListener('click', () => show(idx - 1));
-    if (next) next.addEventListener('click', () => show(idx + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    menuToggle.addEventListener('click', () => {
+      const open = drawer.hidden;
+      drawer.hidden = !open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
   }
 
-  // 7. FAQ Accordion (explicit scrollHeight)
-  document.querySelectorAll('[data-faq]').forEach((item) => {
-    const btn = item.querySelector('.faq-trigger');
-    const panel = item.querySelector('.faq-panel');
-    if (!btn || !panel) return;
-    btn.addEventListener('click', () => {
-      const open = item.classList.contains('is-open');
-      if (open) {
-        panel.style.height = `${panel.scrollHeight}px`;
-        void panel.offsetHeight;
-        item.classList.remove('is-open');
-        btn.setAttribute('aria-expanded', 'false');
-        panel.style.height = '0px';
-      } else {
-        item.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-        panel.style.height = `${panel.scrollHeight}px`;
-      }
+  // 2. Scroll progress bar
+  const progressBar = document.querySelector('.scroll-progress');
+  if (progressBar) {
+    const updateProgress = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max))})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // 3. GSAP + ScrollTrigger choreography & Parallax
+  if (window.gsap && window.ScrollTrigger && !prefersReduced) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('[data-hero-anim]', {
+      y: 34,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.14,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
     });
-    panel.addEventListener('transitionend', (e) => {
-      if (e.propertyName === 'height' && item.classList.contains('is-open')) panel.style.height = 'auto';
+
+    gsap.utils.toArray('[data-reveal]').forEach(el => {
+      gsap.from(el, {
+        y: 36,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: el, start: 'top 84%', once: true }
+      });
+    });
+
+    // Horizontal parallax watermark in Gallery
+    const pWord = document.querySelector('[data-parallax-x]');
+    if (pWord) {
+      gsap.to(pWord, {
+        xPercent: -18,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#galeria',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.8
+        }
+      });
+    }
+
+    // Vertical parallax photo in Craft section
+    const pImg = document.querySelector('[data-parallax-y]');
+    if (pImg) {
+      gsap.to(pImg, {
+        yPercent: 14,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pImg.closest('.parallax-frame'),
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.6
+        }
+      });
+    }
+  }
+
+  // 4. Interactive Specialties -> sync with 3D Dental Arch (#2)
+  const specButtons = [...document.querySelectorAll('[data-arch-mode]')];
+  const archLabel = document.getElementById('arch-label');
+  const modeLabels = {
+    reabilitacao: 'Modo 01 · Reabilitação Integrada',
+    diagnostico: 'Modo 02 · Varredura Diagnóstica',
+    estetica: 'Modo 03 · Foco em Estética Anterior',
+    manutencao: 'Modo 04 · Alinhador & Proteção'
+  };
+  specButtons.forEach(btn => {
+    const activate = () => {
+      const mode = btn.dataset.archMode;
+      specButtons.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (archLabel && modeLabels[mode]) archLabel.textContent = modeLabels[mode];
+      window.dispatchEvent(new CustomEvent('sublime:arch-mode', { detail: { mode } }));
+    };
+    btn.addEventListener('click', activate);
+    btn.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover)').matches) activate();
     });
   });
 
-  // 8. Scroll Progress Bar
-  const bar = document.querySelector('.scroll-progress');
-  if (bar) {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      bar.style.transform = `scaleX(${pct})`;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+  // 5. Interactive Draggable Gallery + Lightbox
+  const track = document.getElementById('gallery-track');
+  const cards = [...document.querySelectorAll('.gallery-card')];
+  const prevBtn = document.getElementById('gal-prev');
+  const nextBtn = document.getElementById('gal-next');
+  const countEl = document.getElementById('gallery-count');
+  const barEl = document.getElementById('gallery-bar');
 
-  // 9. GSAP + ScrollTrigger choreography (Emil Kowalski / site-motion-3d compliant)
-  if (window.gsap) {
-    if (window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
-    const mm = window.gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const heroEls = document.querySelectorAll('[data-hero-anim]');
-      if (heroEls.length) {
-        window.gsap.fromTo(
-          heroEls,
-          { opacity: 0, y: 18, scale: 0.97 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.58, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' }
-        );
-      }
-      document.querySelectorAll('[data-reveal]').forEach((el) => {
-        window.gsap.fromTo(
-          el,
-          { opacity: 0, y: 20, scale: 0.98 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.55,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: window.ScrollTrigger ? { trigger: el, start: 'top 90%', once: true } : undefined,
-          }
-        );
+  if (track && cards.length) {
+    const updateGalleryUI = () => {
+      const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+      const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+      const idx = Math.min(cards.length, Math.max(1, Math.round(ratio * (cards.length - 1)) + 1));
+      if (countEl) countEl.textContent = `${String(idx).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+      if (barEl) barEl.style.width = `${Math.max(20, ratio * 100)}%`;
+    };
+    track.addEventListener('scroll', updateGalleryUI, { passive: true });
+    updateGalleryUI();
+
+    const stepSize = () => (cards[0]?.offsetWidth || 380) + 24;
+    prevBtn?.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: 'smooth' }));
+    nextBtn?.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: 'smooth' }));
+
+    // Mouse drag to scroll
+    let isDown = false, startX = 0, scrollStart = 0, dragged = false;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      isDown = true;
+      dragged = false;
+      startX = e.pageX;
+      scrollStart = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 6) dragged = true;
+      track.scrollLeft = scrollStart - dx * 1.15;
+    });
+    window.addEventListener('pointerup', () => {
+      isDown = false;
+      track.classList.remove('is-dragging');
+      setTimeout(() => { dragged = false; }, 60);
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+    let currentLb = 0;
+
+    const items = cards.map(c => ({
+      src: c.querySelector('img')?.getAttribute('src') || '',
+      alt: c.querySelector('img')?.getAttribute('alt') || '',
+      title: c.querySelector('h3')?.textContent || '',
+      desc: c.querySelector('p')?.textContent || ''
+    }));
+
+    const renderLb = idx => {
+      currentLb = (idx + items.length) % items.length;
+      const item = items[currentLb];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      lbTitle.textContent = item.title;
+      lbDesc.textContent = item.desc;
+      lbCounter.textContent = `${String(currentLb + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    };
+
+    const openLb = idx => {
+      renderLb(idx);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+    const closeLb = () => {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (!dragged) openLb(i);
       });
     });
+    document.getElementById('lb-close')?.addEventListener('click', closeLb);
+    document.getElementById('lb-prev')?.addEventListener('click', () => renderLb(currentLb - 1));
+    document.getElementById('lb-next')?.addEventListener('click', () => renderLb(currentLb + 1));
+    lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+    window.addEventListener('keydown', e => {
+      if (!lightbox || lightbox.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') renderLb(currentLb - 1);
+      if (e.key === 'ArrowRight') renderLb(currentLb + 1);
+    });
   }
+
+  // 6. Compact FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const trigger = item.querySelector('.faq-trigger');
+    trigger?.addEventListener('click', () => {
+      const open = item.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', String(open));
+    });
+  });
 })();
