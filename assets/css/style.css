@@ -462,11 +462,27 @@ h3 { font-size: 1.2rem; }
 .wa-float:hover { transform: translateY(-2px); background: #14733d; }
 .wa-float:active { transform: scale(0.96); }
 
+/* About Top Split helper (used on Sobre sections with steps) */
+.about-top-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.2rem;
+  align-items: center;
+}
+.about-top-split img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .nav-links, .header-cta-desktop { display: none; }
   .menu-toggle { display: inline-flex; }
-  .results-grid, .contact-grid { grid-template-columns: 1fr; }
+  .results-grid, .contact-grid, .about-top-split { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
