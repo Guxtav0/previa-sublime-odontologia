@@ -25,7 +25,6 @@
 
   <!-- Fixed Full-Viewport 3D Canvas (travels across every section like Oryzo.ai) -->
   <canvas id="oryzo-canvas" aria-hidden="true"></canvas>
-  <div id="model-loader" class="model-loader">Carregando modelo 3D...</div>
 
   <!-- Oryzo-style floating section HUD -->
   <nav class="section-hud" aria-label="Navegação por seção">
@@ -94,20 +93,18 @@
           </div>
         </div>
 
-        <div class="corridor-3d corridor-3d--drag" id="hero-drag-zone">
-          <div class="glass-pill"><span class="glass-pill__dot" aria-hidden="true"></span>Modelo 3D · Arraste para girar ou role a página</div>
-        </div>
+        <div class="corridor-3d corridor-3d--drag" id="hero-drag-zone" aria-hidden="true"></div>
       </div>
-      <div class="scroll-cue" aria-hidden="true">↓ Role para acompanhar o 3D</div>
+      <div class="scroll-cue" aria-hidden="true">↓ Explorar</div>
     </section>
 
     <!-- 2. ESPECIALIDADES (3D Model Glides & Zooms on Right) -->
     <section class="screen screen--ivory" id="tratamentos" aria-labelledby="trat-h">
       <div class="wrap split-corridor">
         <div data-reveal>
-          <span class="eyebrow eyebrow--dark">Especialidades Interativas</span>
+          <span class="eyebrow eyebrow--dark">Especialidades</span>
           <h2 id="trat-h" class="section-title">Cada etapa pensada <span class="serif-italic--dark">no detalhe.</span></h2>
-          <p class="section-sub">Toque ou passe o cursor sobre cada frente clínica para ajustar o ângulo do modelo 3D. Todo plano depende de exame presencial.</p>
+          <p class="section-sub">Cada frente clínica é estruturada após exame presencial, respeitando sua anatomia, sua rotina e o seu tempo.</p>
 
           <div class="spec-list" role="tablist" aria-label="Tratamentos Sublime Odontologia">
             <button class="spec-item is-active" type="button" role="tab" aria-selected="true" data-arch-mode="reabilitacao">
@@ -145,9 +142,7 @@
           </div>
         </div>
 
-        <div class="corridor-3d corridor-3d--secondary">
-          <div class="glass-pill glass-pill--light" id="arch-label"><span class="glass-pill__dot" aria-hidden="true"></span>Foco 01 · Reabilitação Integrada</div>
-        </div>
+        <div class="corridor-3d corridor-3d--secondary" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -240,9 +235,7 @@
     <section class="screen screen--surface" id="precisao" aria-labelledby="prec-h">
       <div class="aura aura--left" aria-hidden="true"></div>
       <div class="wrap split-corridor split-corridor--flip">
-        <div class="corridor-3d corridor-3d--secondary" style="align-items:flex-start;">
-          <div class="glass-pill glass-pill--light"><span class="glass-pill__dot" aria-hidden="true"></span>Precisão estrutural em 360°</div>
-        </div>
+        <div class="corridor-3d corridor-3d--secondary" aria-hidden="true"></div>
 
         <div data-reveal>
           <span class="eyebrow eyebrow--dark">Método Sublime</span>
