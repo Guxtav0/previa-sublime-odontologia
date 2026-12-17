@@ -91,10 +91,10 @@
   const specButtons = [...document.querySelectorAll('[data-arch-mode]')];
   const archLabel = document.getElementById('arch-label');
   const modeLabels = {
-    reabilitacao: 'Modo 01 · Reabilitação Integrada',
-    diagnostico: 'Modo 02 · Varredura Diagnóstica',
-    estetica: 'Modo 03 · Foco em Estética Anterior',
-    manutencao: 'Modo 04 · Alinhador & Proteção'
+    reabilitacao: 'Foco 01 · Reabilitação Integrada',
+    diagnostico: 'Foco 02 · Análise Diagnóstica',
+    estetica: 'Foco 03 · Estética Anterior',
+    manutencao: 'Foco 04 · Proteção e Longevidade'
   };
   specButtons.forEach(btn => {
     const activate = () => {
@@ -104,7 +104,9 @@
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      if (archLabel && modeLabels[mode]) archLabel.textContent = modeLabels[mode];
+      if (archLabel && modeLabels[mode]) {
+        archLabel.innerHTML = `<span class="glass-pill__dot" aria-hidden="true"></span>${modeLabels[mode]}`;
+      }
       window.dispatchEvent(new CustomEvent('sublime:arch-mode', { detail: { mode } }));
     };
     btn.addEventListener('click', activate);
@@ -112,6 +114,21 @@
       if (window.matchMedia('(hover: hover)').matches) activate();
     });
   });
+
+  // Oryzo-style floating section HUD sync
+  const hudDots = [...document.querySelectorAll('[data-hud]')];
+  const mainSections = [...document.querySelectorAll('main > section[id]')];
+  if (hudDots.length && mainSections.length) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          hudDots.forEach(d => d.classList.toggle('is-active', d.dataset.hud === id));
+        }
+      });
+    }, { threshold: 0.45 });
+    mainSections.forEach(s => io.observe(s));
+  }
 
   // 5. Interactive Draggable Gallery + Lightbox
   const track = document.getElementById('gallery-track');

@@ -11,9 +11,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Fixed Full-Viewport 3D Canvas (travels across every section like Oryzo.ai) -->
+  <canvas id="oryzo-canvas" aria-hidden="true"></canvas>
+  <div id="model-loader" class="model-loader">Carregando modelo 3D...</div>
+
+  <!-- Oryzo-style floating section HUD -->
+  <nav class="section-hud" aria-label="Navegação por seção">
+    <a class="hud-dot is-active" href="#inicio" data-hud="inicio"><span>01 · Início</span></a>
+    <a class="hud-dot" href="#tratamentos" data-hud="tratamentos"><span>02 · Especialidades</span></a>
+    <a class="hud-dot" href="#galeria" data-hud="galeria"><span>03 · Galeria</span></a>
+    <a class="hud-dot" href="#precisao" data-hud="precisao"><span>04 · Método</span></a>
+    <a class="hud-dot" href="#contato" data-hud="contato"><span>05 · Contato</span></a>
+  </nav>
 
   <header class="site-header">
     <div class="header-inner">
@@ -47,11 +68,11 @@
     <a class="btn btn-gold" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
   </div>
 
-  <main id="inicio">
-    <!-- 1. HERO FULL-SCREEN + 3D OBJECT #1 (Sculpted Porcelain Tooth) -->
-    <section class="screen screen--dark" aria-labelledby="hero-h">
+  <main>
+    <!-- 1. HERO FULL-SCREEN (3D Model Spotlight Right) -->
+    <section class="screen screen--dark" id="inicio" aria-labelledby="hero-h">
       <div class="aura" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
+      <div class="wrap split-corridor">
         <div class="hero-copy" data-hero-anim>
           <span class="eyebrow">Reabilitação Oral · Hora Marcada</span>
           <h1 id="hero-h" class="hero-title">
@@ -73,25 +94,20 @@
           </div>
         </div>
 
-        <div class="stage-3d" id="stage-tooth" data-hero-anim aria-label="Escultura 3D interativa de dente em porcelana">
-          <div class="stage-hint"><span class="stage-hint__dot" aria-hidden="true"></span>Arraste para girar o modelo 3D</div>
-          <canvas id="canvas-tooth"></canvas>
-          <div class="material-bar" role="group" aria-label="Acabamento do modelo 3D">
-            <button class="mat-btn is-active" type="button" data-tooth-mat="porcelain">Porcelana</button>
-            <button class="mat-btn" type="button" data-tooth-mat="crystal">Cristal</button>
-            <button class="mat-btn" type="button" data-tooth-mat="gold">Ouro Escultural</button>
-          </div>
+        <div class="corridor-3d corridor-3d--drag" id="hero-drag-zone">
+          <div class="glass-pill"><span class="glass-pill__dot" aria-hidden="true"></span>Modelo 3D · Arraste para girar ou role a página</div>
         </div>
       </div>
+      <div class="scroll-cue" aria-hidden="true">↓ Role para acompanhar o 3D</div>
     </section>
 
-    <!-- 2. TRATAMENTOS INTERATIVOS + 3D OBJECT #2 (Dental Arch & Aligner) -->
+    <!-- 2. ESPECIALIDADES (3D Model Glides & Zooms on Right) -->
     <section class="screen screen--ivory" id="tratamentos" aria-labelledby="trat-h">
-      <div class="wrap spec-grid">
+      <div class="wrap split-corridor">
         <div data-reveal>
           <span class="eyebrow eyebrow--dark">Especialidades Interativas</span>
           <h2 id="trat-h" class="section-title">Cada etapa pensada <span class="serif-italic--dark">no detalhe.</span></h2>
-          <p class="section-sub">Selecione uma frente clínica para ver a simulação 3D do arco odontológico reagir em tempo real. Todo plano depende de exame presencial.</p>
+          <p class="section-sub">Toque ou passe o cursor sobre cada frente clínica para ajustar o ângulo do modelo 3D. Todo plano depende de exame presencial.</p>
 
           <div class="spec-list" role="tablist" aria-label="Tratamentos Sublime Odontologia">
             <button class="spec-item is-active" type="button" role="tab" aria-selected="true" data-arch-mode="reabilitacao">
@@ -129,13 +145,8 @@
           </div>
         </div>
 
-        <div class="stage-3d stage-3d--light" id="stage-arch" data-reveal aria-label="Arco dental 3D interativo">
-          <div class="stage-hint"><span class="stage-hint__dot" aria-hidden="true"></span>Arco &amp; Alinhador 3D reativo</div>
-          <canvas id="canvas-arch"></canvas>
-          <div class="stage-caption">
-            <span id="arch-label">Modo 01 · Reabilitação Integrada</span>
-            <a class="btn btn-gold btn-sm" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">Agendar</a>
-          </div>
+        <div class="corridor-3d corridor-3d--secondary">
+          <div class="glass-pill glass-pill--light" id="arch-label"><span class="glass-pill__dot" aria-hidden="true"></span>Foco 01 · Reabilitação Integrada</div>
         </div>
       </div>
     </section>
@@ -225,23 +236,22 @@
       </div>
     </section>
 
-    <!-- 4. PRECISÃO CLÍNICA + PARALLAX PHOTO + 3D OBJECT #3 (Dental Mirror Instrument) -->
+    <!-- 4. MÉTODO SUBLIME (3D Model Sweeps to Left Corridor + Right Parallax Photo & FAQ) -->
     <section class="screen screen--surface" id="precisao" aria-labelledby="prec-h">
-      <div class="wrap craft-grid">
-        <div class="craft-visuals" data-reveal>
-          <figure class="parallax-frame">
-            <img src="./assets/img/consultorio-ambiente.jpg" alt="Imagem ilustrativa do espaço de atendimento Sublime Odontologia" data-parallax-y loading="lazy" width="900" height="600">
-          </figure>
-          <div class="stage-3d stage-3d--instrument" id="stage-mirror" aria-label="Espelho clínico odontológico 3D interativo">
-            <div class="stage-hint"><span class="stage-hint__dot" aria-hidden="true"></span>Instrumento 3D · Reage ao scroll e cursor</div>
-            <canvas id="canvas-mirror"></canvas>
-          </div>
+      <div class="aura aura--left" aria-hidden="true"></div>
+      <div class="wrap split-corridor split-corridor--flip">
+        <div class="corridor-3d corridor-3d--secondary" style="align-items:flex-start;">
+          <div class="glass-pill glass-pill--light"><span class="glass-pill__dot" aria-hidden="true"></span>Precisão estrutural em 360°</div>
         </div>
 
         <div data-reveal>
           <span class="eyebrow eyebrow--dark">Método Sublime</span>
           <h2 id="prec-h" class="section-title">Precisão clínica, <span class="serif-italic--dark">calma real.</span></h2>
           <p class="section-sub">Reabilitar um sorriso exige mais do que técnica: exige tempo para ouvir, clareza no diagnóstico e execução minuciosa.</p>
+
+          <figure class="parallax-frame">
+            <img src="./assets/img/consultorio-ambiente.jpg" alt="Imagem ilustrativa do espaço de atendimento Sublime Odontologia" data-parallax-y loading="lazy" width="900" height="500">
+          </figure>
 
           <div class="pillars">
             <div class="pillar">
@@ -285,28 +295,31 @@
       </div>
     </section>
 
-    <!-- 5. FECHAMENTO FULL-SCREEN + FOOTER -->
+    <!-- 5. FECHAMENTO FULL-SCREEN (3D Model Grand Finale Right) -->
     <section class="screen screen--dark closing-screen" id="contato" aria-labelledby="close-h">
       <div class="aura" aria-hidden="true"></div>
-      <div class="wrap closing-hero" data-reveal>
-        <span class="eyebrow">Agendamento Direto</span>
-        <h2 id="close-h" class="closing-title">
-          Seu próximo sorriso começa <span class="serif-italic">em uma conversa.</span>
-        </h2>
-        <div class="closing-actions">
-          <a class="btn btn-gold btn-xl" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">
-            Agendar pelo WhatsApp
-            <svg class="btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn-ghost-light btn-xl" href="https://www.google.com/maps/search/?api=1&query=Sublime+Odontologia+Campinas+Bernardino" target="_blank" rel="noopener noreferrer">
-            Ver rota no Google Maps
-          </a>
+      <div class="wrap split-corridor closing-hero" data-reveal>
+        <div>
+          <span class="eyebrow">Agendamento Direto</span>
+          <h2 id="close-h" class="closing-title">
+            Seu próximo sorriso começa <span class="serif-italic">em uma conversa.</span>
+          </h2>
+          <div class="closing-actions">
+            <a class="btn btn-gold btn-xl" href="https://wa.me/5519999808427?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20em%20Sublime%20Odontologia." target="_blank" rel="noopener noreferrer">
+              Agendar pelo WhatsApp
+              <svg class="btn-arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost-light btn-xl" href="https://www.google.com/maps/search/?api=1&query=Sublime+Odontologia+Campinas+Bernardino" target="_blank" rel="noopener noreferrer">
+              Ver rota no Google Maps
+            </a>
+          </div>
+          <div class="closing-meta">
+            <div><strong>Consultório</strong>R. Bernardino de Campos, 230 · Sala 712 · Centro</div>
+            <div><strong>WhatsApp</strong>(19) 99980-8427</div>
+            <div><strong>Atendimento</strong>Com hora marcada</div>
+          </div>
         </div>
-        <div class="closing-meta">
-          <div><strong>Consultório</strong>R. Bernardino de Campos, 230 · Sala 712 · Centro</div>
-          <div><strong>WhatsApp</strong>(19) 99980-8427</div>
-          <div><strong>Atendimento</strong>Com hora marcada</div>
-        </div>
+        <div class="corridor-3d corridor-3d--secondary"></div>
       </div>
 
       <footer class="wrap footer-bar">
